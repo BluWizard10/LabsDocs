@@ -1,8 +1,116 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global styles for BluWizard LABS Docs.
+ *
+ * Tailwind CSS v4 is the design layer, and Infima (Docusaurus' built-in CSS) still styles
+ * the docs chrome. They coexist through CSS cascade layers. `future.v4` in docusaurus.config.ts
+ * puts Infima and the theme into `docusaurus.*` layers that are declared before this file
+ * loads, so the effective order (weakest → strongest) is:
+ *
+ *   docusaurus.*  <  theme  <  base  <  components  <  utilities  <  unlayered CSS
+ *
+ * That means any Tailwind class beats Infima, with no `!important` and no prefix needed.
+ * Unlayered rules in this file still beat Tailwind, so put new global rules in `@layer base`
+ * when you want utilities to be able to override them.
  */
+
+/* ------------------------------------------------------------------------------------------
+ * Tailwind CSS
+ * ------------------------------------------------------------------------------------------ */
+
+/* Preflight (Tailwind's reset) is left out on purpose: it would restyle every docs page.
+   Tailwind-first pages opt into a scoped reset with the `.tw-reset` class instead (see below). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Docusaurus toggles dark mode with <html data-theme="dark">, so `dark:` follows the navbar switch. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Tailwind scans docs/ and blog/ too, so you can use utilities in MDX. Plain English words in
+   those files can generate utilities, so block any whose name collides with an Infima class
+   that Docusaurus renders. `container` is the one that matters (it would resize every page). */
+@source not inline("container");
+
+/* `static` emits every variable below, even if no class uses it, so plain CSS and MDX can rely
+   on var(--color-brand-600) and friends. */
+@theme static {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Mona Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand scale built in OKLCH around the site blue: brand-600 is exactly #0359FF,
+     brand-500 matches #3a7cff. Use it like any palette: bg-brand-600, text-brand-400/80... */
+  --color-brand-50: oklch(97% 0.014 258.75);
+  --color-brand-100: oklch(93.5% 0.03 259.09);
+  --color-brand-200: oklch(88.5% 0.056 259.75);
+  --color-brand-300: oklch(81% 0.094 260.42);
+  --color-brand-400: oklch(71.5% 0.148 261.09);
+  --color-brand-500: oklch(62% 0.204 261.75);
+  --color-brand-600: oklch(54.03% 0.2551 262.42);
+  --color-brand-700: oklch(47% 0.225 262.42);
+  --color-brand-800: oklch(40% 0.19 262.42);
+  --color-brand-900: oklch(33% 0.14 262.42);
+  --color-brand-950: oklch(25% 0.1 262.42);
+
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -0.5rem; }
+  }
+}
+
+/* A faint line grid for backgrounds. The lines use currentColor, so tint them with a text color
+   class, and set the cell size with an arbitrary property: `bg-grid [--grid-size:3rem]`. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: var(--grid-size, 2.5rem) var(--grid-size, 2.5rem);
+}
+
+/* Scoped stand-in for Preflight. Wrap a page (or any block, MDX included) in `.tw-reset` and
+   Infima's margins, list bullets and link colors step aside, so Tailwind utilities start from a
+   clean slate there. It sits in the base layer, so every utility still overrides it. */
+@layer base {
+  .tw-reset :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+    margin: 0;
+  }
+  .tw-reset :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  .tw-reset :where(ul, ol, menu) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tw-reset :where(a, a:hover) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .tw-reset :where(code, kbd, samp, pre) {
+    font-size: 1em;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    vertical-align: baseline;
+  }
+  .tw-reset :where(button) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Infima (Docusaurus) theme variables
+ * ------------------------------------------------------------------------------------------ */
 
 /* You can override the default Infima variables here. */
 :root {
@@ -86,13 +194,16 @@
   max-width: 100%
 }
 
-/* Prevent Font Awesome SVG icons from flashing large before FA CSS loads */
-.svg-inline--fa {
-  height: 1em;
-  width: 1em;
-  vertical-align: -0.125em;
-  overflow: visible;
-  display: inline-block;
+/* Prevent Font Awesome SVG icons from flashing large before FA CSS loads.
+   In the base layer so size utilities (size-5, text-2xl...) can still resize icons. */
+@layer base {
+  .svg-inline--fa {
+    height: 1em;
+    width: 1em;
+    vertical-align: -0.125em;
+    overflow: visible;
+    display: inline-block;
+  }
 }
 
 img.icon {
@@ -162,19 +273,23 @@ img.icon {
   font-synthesis: none;
 }
 
-body {
-  font-family: "Inter", sans-serif;
-}
+/* Site typography. These use the same font stacks as Tailwind's font-sans / font-display /
+   font-mono, and live in the base layer so those utilities can override them per element. */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Mona Sans", sans-serif;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
 
-code, pre, .mono {
-  font-family: "JetBrains Mono", monospace;
+  code, pre, .mono {
+    font-family: var(--font-mono);
+  }
 }

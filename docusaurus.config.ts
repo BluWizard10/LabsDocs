@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import type * as Preset from '@docusaurus/preset-classic';
+import tailwindPostcss from '@tailwindcss/postcss';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -50,7 +51,8 @@ const config: Config = {
       'classic',
       {
         docs: {
-          routeBasePath: "/",
+          // Docs live under /docs so the homepage (src/pages/index.tsx) can own "/".
+          routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
@@ -77,6 +79,19 @@ const config: Config = {
         },
       } satisfies Preset.Options,
     ],
+  ],
+
+  plugins: [
+    // Tailwind CSS v4 runs as a PostCSS plugin. It's appended (not prepended) so it runs
+    // after Docusaurus' own postcss-preset-env pass, which leaves Tailwind's output untouched.
+    // The Tailwind entry point and theme live in src/css/custom.css.
+    () => ({
+      name: 'tailwindcss',
+      configurePostCss(postcssOptions) {
+        postcssOptions.plugins.push(tailwindPostcss());
+        return postcssOptions;
+      },
+    }),
   ],
 
   themeConfig: {
@@ -116,7 +131,7 @@ const config: Config = {
           items: [
             {
               label: 'Docs',
-              to: '/docs/home',
+              to: '/docs',
             },
           ],
         },
