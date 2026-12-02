@@ -8,7 +8,7 @@ import tailwindPostcss from '@tailwindcss/postcss';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'BluWizard LABS Docs',
+  title: 'BluWizard LABS',
   tagline: 'Scripts and Utilities for VRChat.',
   favicon: 'img/favicon.ico',
   trailingSlash: false,
