@@ -1,0 +1,155 @@
+---
+title: Style guide
+description: Every content element and MDX component the docs theme styles.
+draft: true
+sidebar_position: 99
+---
+
+import {faCode, faSitemap} from '@fortawesome/free-solid-svg-icons';
+import {faGithub} from '@fortawesome/free-brands-svg-icons';
+
+This page is a `draft`, so it only shows up with `yarn start` and never ships in a build. It's a
+reference for writing package pages: every element below is styled by the Tailwind theme in
+`src/css/site/`, and every component works in any `.mdx` file without an import.
+
+## Text
+
+A paragraph with a [link to the docs home](/docs), **bold text**, _italics_, `inline code`, and
+keyboard keys like <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.
+
+Badges sit inline with text: <Badge>Udon</Badge> <Badge tone="success">Stable</Badge>{' '}
+<Badge tone="warning">Beta</Badge> <Badge tone="danger">Deprecated</Badge>{' '}
+<Badge tone="neutral">Unity 2022.3</Badge>
+
+> A blockquote, for asides and quotes.
+
+- An unordered list
+- With a second item
+  - And a nested one
+
+1. An ordered list
+2. With a second item
+
+### A third-level heading
+
+#### A fourth-level heading
+
+---
+
+## Admonitions
+
+:::note
+
+Neutral context the reader may want.
+
+:::
+
+:::tip
+
+A shortcut or a better way to do something.
+
+:::
+
+:::info
+
+Background that helps, but isn't required.
+
+:::
+
+:::warning
+
+Something that can go wrong if the reader isn't careful.
+
+:::
+
+:::danger
+
+Something that can break a project or lose work.
+
+:::
+
+## Tabs
+
+<Tabs groupId="install">
+  <TabItem value="vcc" label="Creator Companion" default>
+    Add the BluWizard LABS listing in VCC, then add the package to your project.
+  </TabItem>
+  <TabItem value="manual" label="Manual">
+    Copy the package folder into your project's `Packages` directory.
+  </TabItem>
+</Tabs>
+
+## Code
+
+```csharp title="Assets/Scripts/ToggleObject.cs" {8}
+using UdonSharp;
+using UnityEngine;
+
+public class ToggleObject : UdonSharpBehaviour
+{
+    public GameObject target;
+
+    public override void Interact() => target.SetActive(!target.activeSelf);
+}
+```
+
+## Tables
+
+| Option       | Type         | Default | Description                              |
+| ------------ | ------------ | ------- | ---------------------------------------- |
+| `target`     | `GameObject` | none    | The object to toggle.                    |
+| `startOn`    | `bool`       | `true`  | Whether the object starts active.        |
+| `syncGlobal` | `bool`       | `false` | Sync the state for everyone in the world. |
+
+## Collapsible sections
+
+<details>
+  <summary>Click to expand</summary>
+
+Anything can go in here: text, lists, code blocks, even other components.
+
+</details>
+
+## Steps
+
+<Steps>
+
+1. **Add the listing**
+
+   Click **Add to VCC** below, or paste the listing URL into the Creator Companion.
+
+2. **Add the package**
+
+   Open your project in VCC and add the package from the BluWizard LABS listing.
+
+3. **Follow the guide**
+
+   Each step can hold paragraphs, code, images, or admonitions.
+
+</Steps>
+
+## Install panel
+
+<VccInstall name="Enhanced Hierarchy" />
+
+## Cards
+
+<CardGrid>
+  <Card title="Enhanced Hierarchy" href="/docs/hierarchy" icon={faSitemap}>
+    Links to a docs page. Hover to see it lift.
+  </Card>
+  <Card
+    title="Source on GitHub"
+    href="https://github.com/BluWizard10"
+    icon={faGithub}
+    accent="from-mist-600 to-mist-900 shadow-mist-900/30">
+    External links work too.
+  </Card>
+  <Card title="Static card" icon={faCode} accent="from-violet-400 to-indigo-600 shadow-indigo-600/30">
+    Leave out `href` for a card that isn't a link.
+  </Card>
+</CardGrid>
+
+`<PackageCards />` renders every package in `src/data/packages.ts`:
+
+<PackageCards />

@@ -1,29 +1,43 @@
 /**
  * Global styles for BluWizard LABS Docs.
  *
- * Tailwind CSS v4 is the design layer, and Infima (Docusaurus' built-in CSS) still styles
- * the docs chrome. They coexist through CSS cascade layers. `future.v4` in docusaurus.config.ts
- * puts Infima and the theme into `docusaurus.*` layers that are declared before this file
- * loads, so the effective order (weakest → strongest) is:
+ * Tailwind CSS v4 is the design layer. Infima (Docusaurus' built-in CSS) still provides the
+ * docs layout, restyled with Tailwind in src/css/site/. They coexist through CSS cascade layers:
+ * `future.v4` in docusaurus.config.ts puts Infima and the theme into `docusaurus.*` layers that
+ * are declared before this file loads, so the effective order (weakest → strongest) is:
  *
- *   docusaurus.*  <  theme  <  base  <  components  <  utilities  <  unlayered CSS
+ *   docusaurus.*  <  theme  <  base  <  site  <  components  <  utilities  <  unlayered CSS
  *
- * That means any Tailwind class beats Infima, with no `!important` and no prefix needed.
- * Unlayered rules in this file still beat Tailwind, so put new global rules in `@layer base`
- * when you want utilities to be able to override them.
+ *   site        Tailwind restyle of Docusaurus' own UI: navbar, sidebar, TOC, markdown, blog...
+ *   components  `.tw-reset` and component classes (MDX components opt out of markdown styles)
+ *   utilities   any Tailwind class, so a class in JSX or MDX always wins
+ *
+ * No `!important` and no prefix needed. Unlayered rules in this file still beat Tailwind, so put
+ * new global rules in a layer when you want utilities to be able to override them.
  */
 
 /* ------------------------------------------------------------------------------------------
  * Tailwind CSS
  * ------------------------------------------------------------------------------------------ */
 
-/* Preflight (Tailwind's reset) is left out on purpose: it would restyle every docs page.
-   Tailwind-first pages opt into a scoped reset with the `.tw-reset` class instead (see below). */
-@layer theme, base, components, utilities;
+/* Preflight (Tailwind's reset) is left out on purpose: it would fight Infima on every docs page.
+   Tailwind-first pages and components opt into a scoped reset with `.tw-reset` (see below). */
+@layer theme, base, site, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* Docusaurus toggles dark mode with <html data-theme="dark">, so `dark:` follows the navbar switch. */
+/* Docusaurus UI restyled with Tailwind (@apply). One file per area. */
+@import "./site/navbar.css" layer(site);
+@import "./site/docs.css" layer(site);
+@import "./site/markdown.css" layer(site);
+@import "./site/blog.css" layer(site);
+@import "./site/footer.css" layer(site);
+@import "./site/mdx.css" layer(site);
+
+/* Docusaurus toggles dark mode with <html data-theme="dark">, so `dark:` follows the navbar switch.
+   Gotcha: don't use `dark:` (or any variant) inside @apply on a ::before/::after/::marker rule;
+   the variant ends up after the pseudo-element, which is invalid CSS and silently dropped.
+   Write a separate `[data-theme="dark"] .thing::before { ... }` rule instead. */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* Tailwind scans docs/ and blog/ too, so you can use utilities in MDX. Plain English words in
@@ -69,17 +83,19 @@
   background-size: var(--grid-size, 2.5rem) var(--grid-size, 2.5rem);
 }
 
-/* Scoped stand-in for Preflight. Wrap a page (or any block, MDX included) in `.tw-reset` and
-   Infima's margins, list bullets and link colors step aside, so Tailwind utilities start from a
-   clean slate there. It sits in the base layer, so every utility still overrides it. */
-@layer base {
-  .tw-reset :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+/* Scoped stand-in for Preflight. Wrap a page or component in `.tw-reset` and Infima's (and the
+   markdown theme's) margins, list bullets and link styles step aside, so Tailwind utilities start
+   from a clean slate there. It sits in the components layer: above the `site` restyle, below
+   utilities, so every Tailwind class still overrides it. */
+@layer components {
+  .tw-reset :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, li) {
     margin: 0;
   }
   .tw-reset :where(h1, h2, h3, h4, h5, h6) {
     font-size: inherit;
     font-weight: inherit;
     line-height: inherit;
+    letter-spacing: inherit;
   }
   .tw-reset :where(ul, ol, menu) {
     margin: 0;
@@ -88,6 +104,7 @@
   }
   .tw-reset :where(a, a:hover) {
     color: inherit;
+    font-weight: inherit;
     text-decoration: inherit;
   }
   .tw-reset :where(code, kbd, samp, pre) {
@@ -95,6 +112,7 @@
     background: none;
     border: 0;
     border-radius: 0;
+    box-shadow: none;
     padding: 0;
     vertical-align: baseline;
   }
@@ -110,9 +128,11 @@
 
 /* ------------------------------------------------------------------------------------------
  * Infima (Docusaurus) theme variables
- * ------------------------------------------------------------------------------------------ */
+ * ------------------------------------------------------------------------------------------
+ * These rules are unlayered, so they beat Infima's own `html[data-theme='dark']` block. Any
+ * variable Infima changes for dark mode must therefore be set in BOTH blocks below.
+ */
 
-/* You can override the default Infima variables here. */
 :root {
   --ifm-color-primary: #0359FF;
   --ifm-color-primary-dark: #0304B7;
@@ -122,10 +142,43 @@
   --ifm-color-primary-lighter: #3a7cff;
   --ifm-color-primary-lightest: #3a7cff;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Infima's gray scale, swapped for Tailwind's cool `mist` palette. Infima derives most of its
+     neutrals (borders, hover fills, muted text) from these, in both light and dark mode. */
+  --ifm-color-gray-0: #fff;
+  --ifm-color-gray-100: --theme(--color-mist-100);
+  --ifm-color-gray-200: --theme(--color-mist-200);
+  --ifm-color-gray-300: --theme(--color-mist-300);
+  --ifm-color-gray-400: --theme(--color-mist-300);
+  --ifm-color-gray-500: --theme(--color-mist-400);
+  --ifm-color-gray-600: --theme(--color-mist-500);
+  --ifm-color-gray-700: --theme(--color-mist-600);
+  --ifm-color-gray-800: --theme(--color-mist-700);
+  --ifm-color-gray-900: --theme(--color-mist-900);
+  --ifm-color-gray-1000: --theme(--color-mist-950);
+
+  --ifm-font-family-base: --theme(--font-sans);
+  --ifm-heading-font-family: --theme(--font-display);
+  --ifm-font-family-monospace: --theme(--font-mono);
+  --ifm-global-radius: 0.75rem;
+  --ifm-code-border-radius: 0.375rem;
+  --ifm-navbar-height: 4rem;
+
+  /* Infima's light background is `transparent`; make it explicit so the page never shows
+     whatever sits behind it (embedded webviews, OS-level dark canvases...). */
+  --ifm-background-color: #fff;
+  --ifm-background-surface-color: #fff;
+  --ifm-hover-overlay: --theme(--color-mist-950 / 4%);
+  --ifm-color-content: --theme(--color-mist-700);
+  --ifm-color-content-secondary: --theme(--color-mist-600);
+  --ifm-code-background: --theme(--color-mist-950 / 5%);
+  --ifm-table-stripe-background: --theme(--color-mist-950 / 2%);
+  --ifm-toc-border-color: --theme(--color-mist-950 / 8%);
+
+  /* Code blocks are dark in both themes, so highlighted lines get a brand tint. */
+  --docusaurus-highlighted-code-line-bg: --theme(--color-brand-500 / 18%);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
   --ifm-color-primary: #0359FF;
   --ifm-color-primary-dark: #0304B7;
@@ -134,7 +187,20 @@
   --ifm-color-primary-light: #0359FF;
   --ifm-color-primary-lighter: #3a7cff;
   --ifm-color-primary-lightest: #3a7cff;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  /* #0359FF is too dark to read as link text on a near-black page, so links go a step lighter. */
+  --ifm-link-color: --theme(--color-brand-400);
+  --ifm-link-hover-color: --theme(--color-brand-300);
+
+  --ifm-background-color: --theme(--color-mist-950);
+  --ifm-background-surface-color: --theme(--color-mist-900);
+  --ifm-hover-overlay: rgb(255 255 255 / 5%);
+  --ifm-color-content: --theme(--color-mist-300);
+  --ifm-color-content-secondary: --theme(--color-mist-400);
+  --ifm-code-background: rgb(255 255 255 / 8%);
+  --ifm-table-stripe-background: rgb(255 255 255 / 2%);
+  --ifm-toc-border-color: rgb(255 255 255 / 8%);
+
+  --docusaurus-highlighted-code-line-bg: --theme(--color-brand-400 / 18%);
 }
 
 /* CUSTOM CSS FOR IFRAME CONTAINER - DO NOT DELETE!! */

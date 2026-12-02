@@ -1,0 +1,36 @@
+/**
+ * Styles for MDX components that wrap plain markdown (so they can't carry utility classes on
+ * the elements themselves). Component-only styling lives in the components as Tailwind classes.
+ * Loaded into the `site` layer from custom.css.
+ */
+
+/* <Steps> wraps an ordinary numbered list and turns it into a vertical timeline. */
+.steps > ol {
+  @apply my-6 ms-0 list-none ps-0;
+  counter-reset: step;
+}
+.steps > ol > li {
+  @apply relative m-0 ps-12 pb-8;
+  counter-increment: step;
+}
+.steps > ol > li:last-child {
+  @apply pb-0;
+}
+.steps > ol > li::before {
+  content: counter(step);
+  @apply absolute top-0 left-0 grid size-8 place-items-center rounded-full bg-white font-mono text-sm font-semibold text-brand-700 shadow-xs ring-1 ring-mist-950/10;
+}
+.steps > ol > li:not(:last-child)::after {
+  content: "";
+  @apply absolute top-10 bottom-2 left-4 w-px -translate-x-1/2 bg-linear-to-b from-mist-950/15 to-mist-950/5;
+}
+/* Pseudo-elements can't take `dark:` inside @apply (see custom.css), so dark mode is spelled out. */
+[data-theme="dark"] .steps > ol > li::before {
+  @apply bg-mist-900 text-brand-300 ring-white/15;
+}
+[data-theme="dark"] .steps > ol > li:not(:last-child)::after {
+  @apply from-white/15 to-white/5;
+}
+.steps > ol > li > :first-child {
+  @apply mt-0 pt-0.5;
+}

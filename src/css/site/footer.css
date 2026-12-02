@@ -1,0 +1,25 @@
+/**
+ * Footer: quiet mist panel with mono column titles and the wordmark above the copyright.
+ * Loaded into the `site` layer from custom.css.
+ */
+
+.footer {
+  @apply border-t border-mist-950/6 bg-mist-50 px-6 pt-14 pb-10 text-mist-600 dark:border-white/6 dark:bg-mist-950 dark:text-mist-400;
+}
+.footer__title {
+  @apply mb-3 font-mono text-[11px] font-semibold tracking-widest text-mist-900 uppercase dark:text-white;
+}
+.footer__link-item {
+  @apply inline-flex items-center text-sm/7 text-mist-600 transition-colors hover:text-brand-600 hover:no-underline dark:text-mist-400 dark:hover:text-white;
+}
+.footer__bottom {
+  @apply mt-10 border-t border-mist-950/6 pt-8 dark:border-white/6;
+}
+.footer__copyright {
+  @apply text-xs text-mist-500;
+}
+
+/* Same square-canvas crop as the navbar wordmark. */
+.footer__logo {
+  @apply mx-auto mb-4 aspect-[2048/137] h-3.5 w-auto max-w-none object-cover opacity-80;
+}

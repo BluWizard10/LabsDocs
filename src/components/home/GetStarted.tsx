@@ -1,8 +1,9 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faArrowRight, faCheck, faCopy, faPlus} from '@fortawesome/free-solid-svg-icons';
+import {faArrowRight, faPlus} from '@fortawesome/free-solid-svg-icons';
 import {VCC_ADD_REPO_URL, VCC_LISTING_URL} from '@site/src/data/packages';
+import CopyField from '@site/src/components/CopyField';
 import SectionHeading from './SectionHeading';
 
 export default function GetStarted(): ReactNode {
@@ -21,7 +22,7 @@ export default function GetStarted(): ReactNode {
               Add the BluWizard LABS repository to the Creator Companion in one click, or paste the
               listing URL under <strong className="font-semibold text-mist-800 dark:text-mist-200">Settings → Packages</strong>.
             </p>
-            <CopyField value={VCC_LISTING_URL} />
+            <CopyField value={VCC_LISTING_URL} label="Copy listing URL" className="mt-5" />
             <a
               href={VCC_ADD_REPO_URL}
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300">
@@ -70,38 +71,5 @@ function Step({number, title, children}: StepProps): ReactNode {
         {children}
       </div>
     </li>
-  );
-}
-
-/** Read-only URL with a copy button. Long values scroll sideways on a thin, themed scrollbar. */
-function CopyField({value}: {value: string}): ReactNode {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard access can be blocked (e.g. non-HTTPS); the URL is still selectable.
-    }
-  }
-
-  return (
-    <div className="mt-5 flex w-full items-center gap-2 rounded-xl bg-mist-950 p-1.5 pl-4 ring-1 ring-white/10 dark:bg-black/40">
-      <code className="min-w-0 flex-1 overflow-x-auto py-1.5 font-mono text-[13px] whitespace-nowrap text-mist-200 select-all scrollbar-thin scrollbar-thumb-white/25 scrollbar-track-transparent">
-        {value}
-      </code>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? 'Copied' : 'Copy listing URL'}
-        className="grid size-8 shrink-0 place-items-center rounded-lg text-mist-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-500">
-        <FontAwesomeIcon icon={copied ? faCheck : faCopy} className={copied ? 'text-emerald-400' : undefined} />
-      </button>
-    </div>
   );
 }

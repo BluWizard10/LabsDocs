@@ -1,0 +1,177 @@
+/**
+ * Docs layout chrome: sidebar, breadcrumbs, table of contents, doc footer, pagination, cards,
+ * tags and the back-to-top button. Shared menu styles also cover the mobile drawer.
+ * Loaded into the `site` layer from custom.css.
+ *
+ * Note: Infima's spacing helpers (margin-bottom--xl and friends) use !important inside their
+ * layer, which no later layer can beat. Work around them rather than against them.
+ */
+
+/* ---------- Sidebar menu (docs sidebar + mobile drawer) ---------- */
+
+.menu {
+  @apply px-3 py-5 font-medium;
+}
+.menu__list-item:not(:first-child) {
+  @apply mt-0.5;
+}
+/* Nested levels hang off a hairline guide, like a file tree. */
+.menu__list .menu__list {
+  @apply ms-3 mt-0.5 border-s border-mist-950/8 ps-2 dark:border-white/8;
+}
+
+.menu__link {
+  @apply rounded-lg px-3 py-1.5 text-sm/6 text-mist-600 transition-colors hover:bg-mist-950/4 hover:text-mist-950 dark:text-mist-400 dark:hover:bg-white/5 dark:hover:text-white;
+}
+.menu__link--sublist {
+  @apply font-semibold text-mist-900 dark:text-mist-100;
+}
+.menu__link--active {
+  @apply text-brand-700 dark:text-brand-300;
+}
+.menu__link--active:not(.menu__link--sublist) {
+  @apply bg-brand-500/10 font-semibold hover:bg-brand-500/15 hover:text-brand-700 dark:bg-brand-400/10 dark:hover:bg-brand-400/15 dark:hover:text-brand-300;
+}
+.menu__caret {
+  @apply rounded-lg px-2 transition-colors hover:bg-mist-950/4 dark:hover:bg-white/5;
+}
+
+/* Collapse chevrons drawn with a mask so they take the text color in both themes.
+   Same "up" glyph as Infima, so its rotate-on-collapse animation still applies. */
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  @apply size-4 bg-current opacity-50;
+  background-image: none;
+  filter: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M14.78 11.78a.75.75 0 0 1-1.06 0L10 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumbs__link {
+  @apply rounded-md px-2 py-1 text-xs font-medium text-mist-500 transition-colors dark:text-mist-400;
+}
+a.breadcrumbs__link:hover {
+  @apply bg-mist-950/5 text-mist-900 dark:bg-white/8 dark:text-white;
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  @apply bg-brand-500/10 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300;
+}
+
+/* ---------- Table of contents ---------- */
+
+.theme-doc-toc-desktop::before {
+  content: "On this page";
+  @apply mb-2 block ps-4 font-mono text-[11px] font-semibold tracking-widest text-mist-900 uppercase;
+}
+[data-theme="dark"] .theme-doc-toc-desktop::before {
+  @apply text-white;
+}
+.table-of-contents {
+  @apply text-[13px]/5;
+}
+.table-of-contents__link {
+  @apply text-mist-500 transition-colors hover:text-mist-950 dark:text-mist-400 dark:hover:text-white;
+}
+.table-of-contents__link--active {
+  @apply font-medium text-brand-600 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-400;
+}
+
+/* Collapsible "On this page" on narrow screens. */
+.theme-doc-toc-mobile {
+  @apply rounded-xl bg-white shadow-xs ring-1 ring-mist-950/8 dark:bg-white/3 dark:ring-white/8;
+}
+.theme-doc-toc-mobile > button {
+  @apply rounded-xl px-4 py-2.5 text-sm font-semibold text-mist-800 dark:text-mist-100;
+}
+
+/* ---------- Doc footer: edit link, last updated, tags ---------- */
+
+.theme-doc-footer {
+  @apply mt-12 border-t border-mist-950/8 pt-6 dark:border-white/8;
+}
+.theme-edit-this-page {
+  @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-mist-600 ring-1 ring-mist-950/10 transition-colors hover:bg-mist-950/4 hover:text-mist-950 hover:no-underline dark:text-mist-300 dark:ring-white/10 dark:hover:bg-white/5 dark:hover:text-white;
+}
+.theme-last-updated {
+  @apply text-xs text-mist-500 dark:text-mist-400;
+}
+
+/* Tag pills (docs and blog). Docusaurus only gives these CSS-module classes, hence [class*=]. */
+a[class*="tagRegular"],
+a[class*="tagWithCount"] {
+  @apply rounded-full border-0 bg-mist-950/5 px-2.5 py-0.5 text-xs font-medium text-mist-700 ring-1 ring-mist-950/5 transition-colors hover:bg-brand-500/10 hover:text-brand-700 hover:no-underline hover:ring-brand-500/25 dark:bg-white/5 dark:text-mist-300 dark:ring-white/10 dark:hover:bg-brand-400/10 dark:hover:text-brand-300;
+}
+a[class*="tagWithCount"] {
+  @apply inline-flex items-center gap-1.5 py-1 ps-3 pe-1.5;
+}
+a[class*="tagWithCount"]::before,
+a[class*="tagWithCount"]::after {
+  display: none;
+}
+a[class*="tagWithCount"] span {
+  @apply rounded-full bg-mist-950/8 px-1.5 text-[11px] text-mist-600 dark:bg-white/10 dark:text-mist-300;
+}
+
+/* ---------- Prev / next pagination (docs and blog) ---------- */
+
+.pagination-nav {
+  @apply gap-4;
+}
+.pagination-nav__link {
+  @apply rounded-xl border-0 bg-white p-5 shadow-xs ring-1 ring-mist-950/8 transition duration-200 hover:-translate-y-0.5 hover:no-underline hover:shadow-lg hover:shadow-brand-600/5 hover:ring-brand-500/40 dark:bg-white/3 dark:ring-white/8 dark:hover:ring-brand-400/40;
+}
+.pagination-nav__sublabel {
+  @apply mb-1 font-mono text-[11px] font-semibold tracking-widest text-mist-500 uppercase dark:text-mist-400;
+}
+.pagination-nav__label {
+  @apply font-display text-base font-semibold text-mist-950 dark:text-white;
+}
+.pagination-nav__link--prev .pagination-nav__label::before,
+.pagination-nav__link--next .pagination-nav__label::after {
+  @apply inline-block text-brand-600 transition-transform duration-200;
+}
+[data-theme="dark"] .pagination-nav__link--prev .pagination-nav__label::before,
+[data-theme="dark"] .pagination-nav__link--next .pagination-nav__label::after {
+  @apply text-brand-400;
+}
+.pagination-nav__link--prev .pagination-nav__label::before {
+  content: "←\00a0";
+}
+.pagination-nav__link--next .pagination-nav__label::after {
+  content: "\00a0→";
+}
+.pagination-nav__link--prev:hover .pagination-nav__label::before {
+  @apply -translate-x-1;
+}
+.pagination-nav__link--next:hover .pagination-nav__label::after {
+  @apply translate-x-1;
+}
+
+/* ---------- Doc cards (category index pages, <DocCardList />) ---------- */
+
+.theme-doc-card-container {
+  @apply rounded-xl border-0 bg-white shadow-xs ring-1 ring-mist-950/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/5 hover:ring-brand-500/40 dark:bg-white/3 dark:ring-white/8 dark:hover:ring-brand-400/40;
+}
+.theme-doc-card-title {
+  @apply font-display text-base font-semibold text-mist-950 dark:text-white;
+}
+.theme-doc-card-description {
+  @apply text-sm text-mist-600 dark:text-mist-400;
+}
+
+/* ---------- Back to top ---------- */
+
+/* Docusaurus animates this button's show/hide itself, so no transition utility here. */
+.theme-back-to-top-button {
+  @apply size-11 rounded-full bg-brand-600 shadow-lg shadow-brand-600/30 ring-1 ring-white/20 ring-inset hover:-translate-y-0.5 hover:bg-brand-500;
+}
+.theme-back-to-top-button::after {
+  @apply bg-white;
+}
+
+/* ---------- Scrollbars (Tailwind 4.3 scrollbar utilities) ---------- */
+
+.thin-scrollbar {
+  @apply scrollbar-thin scrollbar-thumb-mist-300 scrollbar-track-transparent dark:scrollbar-thumb-mist-700;
+}

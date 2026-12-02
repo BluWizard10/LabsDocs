@@ -101,10 +101,11 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'BluWizard LABS',
+      // No text title: the wordmark logo is the title, centered by src/css/site/navbar.css.
       logo: {
         alt: 'BluWizard LABS',
-        src: 'img/logo.svg',
+        src: 'img/LabsLogoInv.svg', // dark lettering, for light mode
+        srcDark: 'img/LabsLogo.svg', // light lettering, for dark mode
       },
       items: [
         {
@@ -125,6 +126,12 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
+      logo: {
+        alt: 'BluWizard LABS',
+        src: 'img/LabsLogoInv.svg',
+        srcDark: 'img/LabsLogo.svg',
+        href: '/',
+      },
       links: [
         {
           title: 'Docs',
@@ -169,8 +176,11 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} BluWizard LABS. Built with Docusaurus.`,
     },
     prism: {
-      theme: prismThemes.vsDark,
-      darkTheme: prismThemes.dracula,
+      // Same token colors as before, on the site's mist-900 surface so code blocks match the theme.
+      theme: {...prismThemes.vsDark, plain: {...prismThemes.vsDark.plain, backgroundColor: '#161b1d'}},
+      darkTheme: {...prismThemes.dracula, plain: {...prismThemes.dracula.plain, backgroundColor: '#161b1d'}},
+      // Prism doesn't bundle C# by default; Unity and UdonSharp snippets need it.
+      additionalLanguages: ['csharp', 'json'],
     },
   } satisfies Preset.ThemeConfig,
 };

@@ -59,10 +59,15 @@ export default function Hero(): ReactNode {
   );
 }
 
-/** Line grid faded out with a radial mask, plus two soft brand glows. */
+/**
+ * Line grid faded out with a radial mask, plus two soft brand glows. The whole layer fades out
+ * at the bottom (mask-b-*) so the glows never end on the section's hard edge.
+ */
 function Backdrop(): ReactNode {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 mask-b-from-60% mask-b-to-100%">
       <div className="absolute inset-0 bg-grid text-mist-950/6 [--grid-size:3.5rem] mask-radial-from-0% mask-radial-to-70% mask-radial-at-top dark:text-white/5" />
       <div className="absolute -top-56 left-1/2 h-[40rem] w-[70rem] -translate-x-1/2 rounded-full bg-radial from-brand-500/25 to-transparent to-70% blur-2xl dark:from-brand-600/35" />
       <div className="absolute top-40 -right-40 size-[32rem] rounded-full bg-conic/oklch from-violet-500/20 via-sky-400/20 to-violet-500/20 blur-3xl" />
