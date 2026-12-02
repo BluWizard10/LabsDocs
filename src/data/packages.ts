@@ -40,14 +40,15 @@ export type Package = {
 
 export const packages: Package[] = [
   {
-    name: 'Enhanced Hierarchy',
+    name: 'Enhanced Hierarchy System',
     to: '/docs/hierarchy',
     tag: 'Editor',
     description:
-      'A cleaner Unity Hierarchy with quick toggles, custom icons, a component tree, and more.',
+      'My personal enhancement to the Unity Hierarchy with quick toggles, custom icons, a component tree, and more.',
     icon: faSitemap,
     accent: 'from-brand-400 to-brand-700 shadow-brand-600/30',
   },
+  /*
   {
     name: 'Editor Utilities',
     to: '/docs/editor-utilities',
@@ -83,4 +84,5 @@ export const packages: Package[] = [
     icon: faCode,
     accent: 'from-violet-400 to-indigo-600 shadow-indigo-600/30',
   },
+  */
 ];

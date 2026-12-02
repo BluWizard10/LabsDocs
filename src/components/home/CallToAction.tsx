@@ -20,13 +20,13 @@ export default function CallToAction(): ReactNode {
           />
 
           <p className="font-mono text-xs font-semibold tracking-[0.2em] text-brand-300 uppercase">
-            Fresh from the LABS
+            Fresh from the Kitchen
           </p>
           <h2 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight text-balance text-white font-stretch-semi-expanded text-shadow-lg text-shadow-brand-950/50 sm:text-5xl">
-            Build something you&apos;re proud of.
+            Made for the Community.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg/8 text-pretty text-brand-100/80">
-            Everything here is free and open source under the MIT license. Start with the docs, or
+            Free and Open Source Software. Start with the docs, or
             dig into the source on GitHub.
           </p>
 
@@ -34,7 +34,7 @@ export default function CallToAction(): ReactNode {
             <Link
               to="/docs"
               className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand-950 shadow-lg transition hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Browse the docs
+              Browse the Docs
               <FontAwesomeIcon
                 icon={faArrowRight}
                 className="transition-transform group-hover:translate-x-0.5"

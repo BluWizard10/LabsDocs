@@ -11,9 +11,9 @@ export default function PackageGrid(): ReactNode {
     <section id="packages" className="scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeading
-          eyebrow="The toolkit"
-          title="Everything in the LABS"
-          description="Every package has its own guide. Pick one to jump straight into its docs."
+          eyebrow="The Toolkit"
+          title="Fresh from the Kitchen"
+          description="See all guides for each package below."
         />
 
         <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

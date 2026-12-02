@@ -17,27 +17,26 @@ export default function Hero(): ReactNode {
             <span className="rounded-full bg-brand-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
               MIT
             </span>
-            Free &amp; open source, every package
+            Free &amp; Open Source Software
           </p>
 
           <h1 className="mt-6 font-display text-5xl/[1.05] font-bold tracking-tight text-balance text-mist-950 font-stretch-semi-expanded sm:text-6xl/[1.05] dark:text-white">
-            Creator tools for{' '}
+            Creator Tools for{' '}
             <span className="bg-linear-to-r/oklch from-brand-600 via-sky-500 to-violet-600 bg-clip-text text-transparent dark:from-brand-400 dark:via-sky-300 dark:to-violet-400">
               Unity &amp; VRChat
             </span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg/8 text-pretty text-mist-600 dark:text-mist-300">
-            Official documentation for every BluWizard LABS package: editor enhancements, shader
-            presets, avatar systems, and Udon templates. All installable from the VRChat Creator
-            Companion.
+            Official Documentation for Packages by BluWizard LABS including editor enhancements, shader
+            presets, avatar systems, and more.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               to="/docs"
               className="group inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 inset-ring inset-ring-white/15 transition hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
-              Read the docs
+              Read the Docs
               <FontAwesomeIcon
                 icon={faArrowRight}
                 className="transition-transform group-hover:translate-x-0.5"
@@ -143,12 +142,12 @@ function ListingPanel(): ReactNode {
             <span className="grid size-5 place-items-center rounded-full bg-emerald-500 text-[10px] text-white">
               <FontAwesomeIcon icon={faCheck} />
             </span>
-            MIT licensed
+            MIT Licensed
           </div>
         </div>
         <div className="absolute -right-3 -bottom-5 translate-z-24 sm:-right-6">
           <div className="rounded-xl bg-brand-600 px-3 py-2 font-mono text-xs font-semibold text-white shadow-xl shadow-brand-600/30 inset-ring inset-ring-white/20 [animation-delay:-3.5s] motion-safe:animate-float">
-            VCC ready
+            VCC Ready
           </div>
         </div>
       </div>

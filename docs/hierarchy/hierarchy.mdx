@@ -1,0 +1,82 @@
+---
+sidebar_position: 0
+title: Enhanced Hierarchy System
+description: Editor Enhancement to Unity's Hierarchy, adding quick toggles, custom icons, component trees, and more.
+keywords: [unity, editor, hierarchy, enhanced, ui, vrchat]
+---
+
+My own personal editor enhancement system that introduces an improved Hierarchy appearance, tailored made for VRChat Creators. Compared to other systems, this is intended to match the Editor UI without it being too distracting. Less is more, is how I would best put it.
+
+Supported Unity Versions: `2021.3`, `2022.3`, and `6000.0` thru `6000.5`.
+
+This page describes each feature in detail on how it works, what it does, and how it can be configured.
+
+## GameObject Toggle
+
+Each GameObject in the Hierarchy is given a Checkbox at the end. Click it to invoke `SetActive(bool)` on the object, enabling or disabling the object.
+
+:::tip
+This supports holding Left Click to drag toggling multiple GameObjects at once. Hold down `ALT` on your keyboard to do it.
+:::
+
+## Component Icons
+
+Across the Hierarchy, you will see Icons represented for each MonoBehavior that is attached to the GameObject. If there are none, you won't see any.
+
+The internal static class `BluWizard.Hierarchy.ComponentIcons` is used to find and display custom icons for components defined in the expression `BuildIconEntry(Type t)` when a matching name is found. Each Icon is fetched through the `ComponentIcons.BuildIconEntry(Type t)` static expression, containing each custom entry. Each Icon is then drawn through the void `ComponentIcons.Draw`.
+
+Some Components or MonoBehaviors may have their own Icon attribute specified. If that's the case, theirs will always take priority and will be the icon that's displayed.
+
+If there is no Icon attribute or any matching names in the list of entries, Enhanced Hierarchy will use the default MonoBehavior icon provide by Unity.
+
+Lastly, if the MonoBehavior supports `Start`, `Update`, `OnEnable` and similar functions, the MonoBehavior can be directly toggled by clicking on it's Icon. The Icon will fade to indicate `MonoBehavior.OnDisable()` was invoked.
+
+:::note[Transform Component]
+While technically a Component, the icon for `Transform` is hidden by default since it is required for every GameObject in Unity.
+
+However, you can optionally enable it's icon by toggling it on in the Settings at: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Show Transform Icon`.
+:::
+
+### Duplicate Component Grouping
+
+Oftentimes in development, there may be more than one MonoBehavior on the same GameObject. When this is detected, they will collapse into a single Icon with a number indicating how many more of them there are.
+
+When hovering over it, the group will expand to show all of them at their absolute locations. They remain expanded if selected as well, and will collapse when de-selected.
+
+### Tooltips
+
+Hovering over an Icon in the Hierarchy will print the name of the MonoBehavior reported by the script in a Tooltip.
+
+### Missing Scripts
+
+Missing Scripts are handled by using `GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(go)`. When detected, Enhanced Hierarchy display a Warning Icon on the GameObject the Missing Script was found on.
+
+### VRChat SDK: Special Icons
+
+VRChat SDK contains components that can change it's Shape, such as Phys Bone Colliders being used as a Sphere, Capsule, or Plane. Enhanced Hierarchy will <u>read-only</u> what the VRChat SDK is saying what the object Shape is set to and change the Icon in the Hierarchy to appropriately represent what the Shape is set to. The same can be said for Contact Senders and Receivers, where the Icon will change from Sphere to Box dependent on what the user has selected.
+
+For UdonSharpBehaviours in World projects, the VRChat SDK has a very cursed way of managing them. Therefore, rendering icons for UdonBehaviours and UdonSharp Components in the Hierarchy are specifically handled to ensure the icons for them are properly displayed. This is because Udon adds some sneaky sub-behaviors used on the GameObject that the user isn't supposed to see. The Icon will instead represent if it's an Udon Graph, or an Udon Sharp script. If an Udon Sharp script has it's own Icon attribute, it will take priority.
+
+:::warning[Disclaimer]
+In order to comply with the VRChat SDK License, **all functions I use to change the relevant Component icons in the Hierarchy are <u>read-only</u>.** Enhanced Hierarchy will <u>never</u> modify the VRChat SDK or it's behaviors in any way, shape or form.
+:::
+
+## Relationship Lines
+
+- Settings Configuration: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Relationship Lines`
+- Default: On
+
+Draws a line for the GameObject's connection to it's parent and child objects when a user expands the GameObject's children.
+
+## Alternating Rows
+
+- Settings Configuration: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Alternating Rows`
+- Default: Off
+
+Colors each row in the Hierarchy in a subtle grayscale tint to every other row similar to a spreadsheet.
+
+## Layers & Tags
+
+Any GameObject set to a different Layer or Tag in Unity are indicated in the Hierarchy. It is drawn in a rounded Rect with text of the Layer or Tag's name. Tag Labels are placed after the GameObject's Name, while Layer Labels are placed in-between Component Icons and the GameObject Toggle.
+
+Some Layers or Tags are colored appropriate to it's usage, such as how `EditorOnly` is colored Red since any object tagged `EditorOnly` are deleted at Runtime.

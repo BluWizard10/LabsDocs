@@ -140,14 +140,18 @@ const config: Config = {
               label: 'Docs',
               to: '/docs',
             },
+            {
+              label: 'Enhanced Hierarchy System',
+              to: '/docs/hierarchy',
+            },
           ],
         },
         {
           title: 'Community',
           items: [
             {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+              label: 'Bluesky',
+              href: 'https://bsky.app/bluwizard.net',
             },
             {
               label: 'Discord',

@@ -11,15 +11,15 @@ export default function GetStarted(): ReactNode {
     <section className="relative border-y border-mist-950/5 bg-mist-50/70 py-24 sm:py-32 dark:border-white/5 dark:bg-white/2">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Get started"
-          title="Up and running in three steps"
-          description="Every package ships through the BluWizard LABS listing for the VRChat Creator Companion."
+          eyebrow="Get Started"
+          title="Add to your Project"
+          description="All packages are shipped in my VCC Repository for Creator Companion and ALCOM."
         />
 
         <ol className="mt-16 grid gap-5 lg:grid-cols-3">
-          <Step number="01" title="Add the listing">
+          <Step number="01" title="Add the Listing">
             <p>
-              Add the BluWizard LABS repository to the Creator Companion in one click, or paste the
+              Add the BluWizard LABS Repository to the Creator Companion or ALCOM by clicking below, or paste the
               listing URL under <strong className="font-semibold text-mist-800 dark:text-mist-200">Settings → Packages</strong>.
             </p>
             <CopyField value={VCC_LISTING_URL} label="Copy listing URL" className="mt-5" />
@@ -31,19 +31,18 @@ export default function GetStarted(): ReactNode {
             </a>
           </Step>
 
-          <Step number="02" title="Add a package">
+          <Step number="02" title="Add a Package">
             <p>
-              Open your project in the Creator Companion, find the BluWizard LABS package you
-              need, and add it. VCC keeps it updated from then on.
+              All packages are labeled starting with BluWizard LABS. Pick the ones you want to add to install them.
             </p>
           </Step>
 
-          <Step number="03" title="Follow the guide">
-            <p>Each package has a guide here covering setup, options, and tips.</p>
+          <Step number="03" title="Enjoy!">
+            <p>If you need information on how to use them including options and tips, browse the Docs.</p>
             <Link
               to="/docs"
               className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300">
-              Browse the docs
+              Browse the Docs
               <FontAwesomeIcon
                 icon={faArrowRight}
                 className="text-xs transition-transform group-hover:translate-x-1"
