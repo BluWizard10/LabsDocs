@@ -1,0 +1,180 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #0359FF;
+  --ifm-color-primary-dark: #0304B7;
+  --ifm-color-primary-darker: #03045E;
+  --ifm-color-primary-darkest: #03045E;
+  --ifm-color-primary-light: #0359FF;
+  --ifm-color-primary-lighter: #3a7cff;
+  --ifm-color-primary-lightest: #3a7cff;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #0359FF;
+  --ifm-color-primary-dark: #0304B7;
+  --ifm-color-primary-darker: #03045E;
+  --ifm-color-primary-darkest: #03045E;
+  --ifm-color-primary-light: #0359FF;
+  --ifm-color-primary-lighter: #3a7cff;
+  --ifm-color-primary-lightest: #3a7cff;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* CUSTOM CSS FOR IFRAME CONTAINER - DO NOT DELETE!! */
+.videobox {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 56.25%;
+  margin-bottom: 50px;
+}
+
+/* Spacing below embedded media in doc content.
+   - With no <em> caption: the attachment itself supplies bottom margin.
+   - With an <em> caption: caption hugs the attachment, and the caption
+     gets extra bottom margin for a clear line break before following text. */
+.react-video {
+  margin-bottom: var(--ifm-paragraph-margin-bottom);
+}
+.react-video:has(+ em),
+.react-video:has(+ p > em:only-child) {
+  margin-bottom: 0;
+}
+.react-video + em,
+.react-video + p:has(> em:only-child) {
+  display: block;
+  margin-bottom: calc(var(--ifm-paragraph-margin-bottom) * 2);
+}
+
+.markdown img:not(.icon):not(.svg-inline--fa) {
+  display: block;
+  margin-bottom: var(--ifm-paragraph-margin-bottom);
+}
+.markdown img:not(.icon):not(.svg-inline--fa):has(+ em),
+.markdown img:not(.icon):not(.svg-inline--fa):has(+ p > em:only-child) {
+  margin-bottom: 0;
+}
+.markdown img:not(.icon):not(.svg-inline--fa) + em,
+.markdown img:not(.icon):not(.svg-inline--fa) + p:has(> em:only-child) {
+  display: block;
+  margin-bottom: calc(var(--ifm-paragraph-margin-bottom) * 2);
+}
+
+/* CUSTOM CSS FOR YOUTUBE EMBEDDED IFRAME - DO NOT DELETE!! */
+.iframe-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* SVGs set to this class will keep it contained within the page (no clipping or overlapping) */
+.vectorimage, .vectorimagelight {
+  max-width: 100%
+}
+
+/* Prevent Font Awesome SVG icons from flashing large before FA CSS loads */
+.svg-inline--fa {
+  height: 1em;
+  width: 1em;
+  vertical-align: -0.125em;
+  overflow: visible;
+  display: inline-block;
+}
+
+img.icon {
+  height: 1.5em;
+  vertical-align: middle;
+  margin-right: 0.25em;
+}
+
+/* Mona Sans */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/static/fonts/Mona-Sans.woff2") format("woff2 supports variations"),
+    url("/static/fonts/Mona-Sans.woff2") format("woff2-variations");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+}
+
+/* Inter */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/InterVariable.woff2") format("woff2 supports variations"),
+    url("/static/fonts/InterVariable.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-strength: 75% 125%;
+}
+
+/* JetBrains Mono */
+
+/*** Regular ***/
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-strength: 75%;
+  font-style: normal;
+  font-display: swap;
+  font-synthesis: none;
+}
+
+/*** Italic ***/
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-strength: 75%;
+  font-style: italic;
+  font-synthesis: none;
+}
+
+/*** Bold ***/
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/JetBrainsMono-ExtraBold.woff2") format("woff2");
+  font-weight: 900;
+  font-strength: 125%;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/*** Bold Italic ***/
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/JetBrainsMono-ExtraBoldItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-strength: 125%;
+  font-style: italic;
+  font-synthesis: none;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Mona Sans", sans-serif;
+}
+
+code, pre, .mono {
+  font-family: "JetBrains Mono", monospace;
+}
