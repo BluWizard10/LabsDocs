@@ -151,15 +151,11 @@ const config: Config = {
           items: [
             {
               label: 'Bluesky',
-              href: 'https://bsky.app/bluwizard.net',
+              href: 'https://bsky.app/profile/bluwizard.net',
             },
             {
               label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
+              href: 'https://discord.gg/2wYTU8xWfk',
             },
           ],
         },

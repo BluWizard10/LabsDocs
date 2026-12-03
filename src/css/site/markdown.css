@@ -13,8 +13,9 @@
 .markdown h1 {
   @apply text-4xl/tight font-bold font-stretch-semi-expanded sm:text-[2.75rem]/tight;
 }
+/* Heading scale (phone → wider): H1 36 → 44px, H2 28 → 30px, H3 20px, H4 16px. */
 .markdown h2 {
-  @apply mt-12 mb-4 text-2xl/tight font-semibold font-stretch-semi-expanded;
+  @apply mt-12 mb-4 text-[1.75rem]/tight font-semibold font-stretch-semi-expanded sm:text-3xl/tight;
 }
 .markdown h3 {
   @apply mt-8 mb-3 text-xl/snug font-semibold;
