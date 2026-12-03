@@ -177,7 +177,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} BluWizard LABS. Built with Docusaurus and Tailwind CSS.`,
+      copyright: `Copyright © ${new Date().getFullYear()} BluWizard LABS. Built with Docusaurus using Tailwind CSS.`,
     },
     prism: {
       // Same token colors as before, on the site's mist-900 surface so code blocks match the theme.
