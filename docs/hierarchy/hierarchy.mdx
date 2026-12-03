@@ -11,6 +11,12 @@ Supported Unity Versions: `2021.3`, `2022.3`, and `6000.0` thru `6000.5`.
 
 This page describes each feature in detail on how it works, what it does, and how it can be configured.
 
+<a>
+<img src="/img/hierarchy/Hierarchy-Preview.png" alt="Demonstration of Enhanced Hierarch System in Unity 6." width="600px"/>
+</a>
+
+*Example of what Enhanced Hierarchy System looks like at first glance, in Unity 6.*
+
 ## GameObject Toggle
 
 Each GameObject in the Hierarchy is given a Checkbox at the end. Click it to invoke `SetActive(bool)` on the object, enabling or disabling the object.
@@ -34,7 +40,7 @@ Lastly, if the MonoBehavior supports `Start`, `Update`, `OnEnable` and similar f
 :::note[Transform Component]
 While technically a Component, the icon for `Transform` is hidden by default since it is required for every GameObject in Unity.
 
-However, you can optionally enable it's icon by toggling it on in the Settings at: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Show Transform Icon`.
+However, you can optionally enable it's icon by toggling it on in the Settings at: `Tools/BluWizard LABS/Enhanced Hierarchy Settings/Show Transform Icon`.
 :::
 
 ### Duplicate Component Grouping
@@ -63,14 +69,14 @@ In order to comply with the VRChat SDK License, **all functions I use to change 
 
 ## Relationship Lines
 
-- Settings Configuration: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Relationship Lines`
+- Settings Configuration: `Tools/BluWizard LABS/Enhanced Hierarchy Settings/Relationship Lines`
 - Default: On
 
 Draws a line for the GameObject's connection to it's parent and child objects when a user expands the GameObject's children.
 
 ## Alternating Rows
 
-- Settings Configuration: `Tools -> BluWizard LABS -> Enhanced Hierarchy Settings -> Alternating Rows`
+- Settings Configuration: `Tools/BluWizard LABS/Enhanced Hierarchy Settings/Alternating Rows`
 - Default: Off
 
 Colors each row in the Hierarchy in a subtle grayscale tint to every other row similar to a spreadsheet.
