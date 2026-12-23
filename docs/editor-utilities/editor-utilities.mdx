@@ -1,3 +1,64 @@
 ---
-draft: true
+sidebar_position: 1
+title: Editor Utilities
+description: Custom Scripts for Unity that fixes a few bugs, quirks, and other oddities that I found while using Unity Editor.
+keywords: [unity, editor, bug, fix, ui]
 ---
+
+Editor Utilities is a set of scripts I have designed to fix a few bugs, oddities, and quirks I found while using Unity Editor. The package also includes some additional bonuses that I commonly use to help test and debug my Avatars in Unity.
+
+This page covers the many scripts I have in this package.
+
+## Animator Pane Width Fix
+
+This script simply forces the Animator window to remember the width of itself, which broke in Unity 6 due to it's rebuilt backend.
+
+Because this fix is aimed at Unity 6000.0 and newer, this script does nothing on older Unity versions.
+
+## Curve Editor Fix
+
+Fixes a pretty annoying bug with the Curve Editor when opened. For some goddamn reason on why Unity designed it this way, the Curve Editor will just explode in size when using a dual-monitor setup (or even just fullscreen itself).
+
+I fix this bug by forcing a new Width and Height on the Curve Editor window each time it's opened, which is configurable in Unity's Project Settings.
+
+## Find Alpha Animating Clips
+
+This funny script is a sanity check that checks your project for animation files that is causing a [VRChat Bug](https://feedback.vrchat.com/avatar-30/p/fallback-shader-type-hidden-becomes-visible-when-animated-material-alpha-changes) that has since been patched (hopefully!). The result of the scan will be printed into the Console.
+
+This script can be run from `Tools/BluWizard LABS/Debugging Tools/Scan for Material Alpha Animations`.
+
+:::warning
+This script detects ANY material property that uses the common Material Property naming schemes that may or may not contribute to the bug, such as `_Color`, `_BaseColor`, `_MainColor`, and `_Tint`.
+:::
+
+## Find Emission Animations
+
+This funny script was created to help a friend find Animation Clips that are interfering with their Emission properties. Use this if for some reason that they're being animated in a Poiyomi material when they're not supposed to. Running the script will throw all detected animation clips interfering with these properties directly into the console.
+
+Run it from `Tools/BluWizard LABS/Debugging Tools/Find Emission Animations`.
+
+## Local Audio Player
+
+I created this script because yt-dlp still refuses to work with YouTube from time to time, especially when debugging Avatars using AudioLink. I already fixed this bug upstream in AudioLink, but it is still pending release.
+
+This script is simply a component that is attachable to the scene, which replaces `AudioLinkYtdlpPlayer` in the `AudioLinkAvatar` prefab. It allows you to play local mp3, wav, and ogg files directly from your computer, which is natively supported in Unity **with the benefit of seeking the track**, similar to the AudioLinkYtdlpPlayer.
+
+To use it, add the component from the Component menu `BluWizard LABS/Local Audio Player` and use it as the replacement for `AudioLinkYtdlpPlayer`. It should auto-reference itself to the AudioLink instance instantly.
+
+:::warning
+Remove `AudioLinkYtdlpPlayer` before using this script! Otherwise, you will get conflicts!
+:::
+
+## Muscle Limit Copier
+
+Let's face it, ever since VRChat made Muscle Limits on Avatars now work natively in Hand Tracking, it caused many Avatars to have broken finger limits (like Claws through the hand). Avatar Creators have to fix this manually in the FBX Muscle Limits editor. However, the editor itself is AWFUL and very complicated and should only be touched once.
+
+This script simply makes it easy to copy the same values made on an FBX and paste them on another FBX without having to do it all over manually again, saving precious time when managing different Avatar FBXes you work with.
+
+To use it, open `Tools/BluWizard LABS/Muscle Limit Copier` and specify the original and the target FBX. The script will handle the rest.
+
+## TMP Auto Importer
+
+Text Mesh Pro is an essential component in World Creation. However most often than not, you gotta import the essential packages manually every time in order to start using it.
+
+This script simply forces the Text Mesh Pro importer to automatically run without asking you, so that it's ready to be used immediately.
