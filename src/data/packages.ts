@@ -48,16 +48,16 @@ export const packages: Package[] = [
     icon: faSitemap,
     accent: 'from-brand-400 to-brand-700 shadow-brand-600/30',
   },
-  /*
   {
     name: 'Editor Utilities',
     to: '/docs/editor-utilities',
     tag: 'Editor',
     description:
-      'Fixes for odd Unity Editor behaviour plus helper scripts, like the Curve Editor size fix and Find Emission Animations.',
+      'Fixes for odd Unity Editor behaviors + helper scripts, like the Curve Editor size fix and Local AudioLink Player.',
     icon: faScrewdriverWrench,
     accent: 'from-sky-400 to-cyan-600 shadow-cyan-600/30',
   },
+  /*
   {
     name: 'Poiyomi Presets',
     to: '/docs/poiyomi-presets',
